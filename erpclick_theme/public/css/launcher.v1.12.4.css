@@ -1,0 +1,1570 @@
+@font-face {
+    font-family: "ERPClick Arabic";
+    src: url("../fonts/NotoSansArabic-Regular.ttf") format("truetype");
+    font-weight: 400 500;
+    font-display: swap;
+}
+@font-face {
+    font-family: "ERPClick Arabic";
+    src: url("../fonts/NotoSansArabic-Bold.ttf") format("truetype");
+    font-weight: 600 800;
+    font-display: swap;
+}
+
+/* Scoped to the launcher: no ERPNext grids, documents or sidebars restyled. */
+body.erpclick-launcher-active {
+    overflow: hidden;
+}
+.erpclick-root {
+    --ec-background: #f5f6f8;
+    --ec-navbar: #ffffff;
+    --ec-border: #e8ebef;
+    --ec-surface: #edf0f4;
+    --ec-hover: #ffffff;
+    --ec-text: #182131;
+    --ec-muted: #8993a3;
+    --ec-secondary: #586477;
+    --ec-focus: #6348f5;
+    --ec-popover: #ffffff;
+    position: fixed;
+    inset: 0;
+    z-index: 1030; /* below native Frappe modal/backdrop, above Desk */
+    display: flex;
+    flex-direction: column;
+    overflow: auto;
+    background: var(--ec-background);
+    color: var(--ec-text);
+    font-family: "ERPClick Arabic", Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Tahoma, Arial, sans-serif;
+    line-height: 1.5;
+    font-size: 13px;
+    -webkit-font-smoothing: antialiased;
+    scrollbar-color: var(--ec-border) transparent;
+}
+.erpclick-root[data-theme="dark"] {
+    --ec-background: #151b28;
+    --ec-navbar: #1b2433;
+    --ec-border: #2b3547;
+    --ec-surface: #253041;
+    --ec-hover: #222d3e;
+    --ec-text: #edf1f9;
+    --ec-muted: #91a0b7;
+    --ec-secondary: #bbc5d7;
+    --ec-focus: #8a78ff;
+    --ec-popover: #202a3a;
+    color-scheme: dark;
+}
+.erpclick-root[hidden],
+.erpclick-root [hidden] {
+    display: none !important;
+}
+.erpclick-root * {
+    box-sizing: border-box;
+}
+.erpclick-root button,
+.erpclick-root input {
+    font: inherit;
+    color: inherit;
+}
+.erpclick-root button {
+    border: 0;
+    margin: 0;
+    padding: 0;
+    background: transparent;
+    cursor: pointer;
+}
+.erpclick-root button:disabled {
+    cursor: not-allowed;
+}
+.erpclick-root button:focus-visible,
+.erpclick-root input:focus-visible {
+    outline: 2px solid var(--ec-focus);
+    outline-offset: 3px;
+}
+.erpclick-root .ec-header {
+    width: 100%;
+    min-height: 38px;
+    flex: 0 0 auto;
+    padding: 4px 18px;
+    display: grid;
+    grid-template-columns: minmax(150px, 1fr) minmax(220px, 300px) minmax(210px, 1fr);
+    align-items: center;
+    gap: 16px;
+    background: var(--ec-navbar);
+    border-bottom: 1px solid var(--ec-border);
+    position: sticky;
+    top: 0;
+    z-index: 3;
+}
+.erpclick-root .ec-brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    justify-self: start;
+    min-width: 0;
+}
+.erpclick-root .ec-brand-mark {
+    display: block;
+    width: 23px;
+    height: 23px;
+    border-radius: 7px;
+    object-fit: contain;
+}
+.erpclick-root .ec-header-title {
+    font-size: 12px;
+    font-weight: 700;
+    white-space: nowrap;
+}
+.erpclick-root .ec-search {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    border: 1px solid transparent;
+    background: var(--ec-surface);
+    border-radius: 7px;
+    padding: 0 10px;
+    min-width: 0;
+    height: 31px;
+    color: var(--ec-muted);
+    font: inherit;
+    text-align: start;
+    cursor: pointer;
+}
+.erpclick-root .ec-search:focus-within {
+    border-color: var(--ec-focus);
+    background: var(--ec-navbar);
+}
+.erpclick-root .ec-search-icon {
+    flex: 0 0 15px;
+    height: 15px;
+    width: 15px;
+}
+.erpclick-root .ec-search-input {
+    flex: 1 1 auto;
+    min-width: 0;
+    text-align: start;
+    color: var(--ec-muted);
+    font-size: 11px;
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+}
+.erpclick-root .ec-shortcut {
+    font-family: inherit;
+    font-size: 9px;
+    white-space: nowrap;
+    color: var(--ec-muted);
+    border: 1px solid var(--ec-border);
+    border-radius: 4px;
+    padding: 0 4px;
+    background: transparent;
+}
+.erpclick-root .ec-actions {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 9px;
+    min-width: 0;
+}
+.erpclick-root .ec-control {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--ec-secondary);
+    min-height: 29px;
+    min-width: 29px;
+    border-radius: 6px;
+    gap: 4px;
+    padding: 0 5px;
+    flex: 0 0 auto;
+}
+.erpclick-root .ec-control:hover {
+    background: var(--ec-surface);
+    color: var(--ec-text);
+}
+.erpclick-root .ec-control-text {
+    font-family: Inter, Arial, "ERPClick Arabic", sans-serif;
+    font-weight: 600;
+    font-size: 10px;
+    line-height: 1;
+}
+.erpclick-root .ec-small-icon {
+    width: 15px;
+    height: 15px;
+    flex: 0 0 auto;
+}
+.erpclick-root .ec-clear-search {
+    min-width: 20px;
+    min-height: 24px;
+    padding: 0;
+}
+.erpclick-root .ec-profile-container {
+    position: relative;
+    min-width: 0;
+    flex: 0 1 auto;
+}
+.erpclick-root .ec-profile {
+    display: flex;
+    align-items: center;
+    min-height: 29px;
+    padding: 3px 7px;
+    gap: 6px;
+    border-radius: 6px;
+    border: 1px solid var(--ec-border);
+    background: var(--ec-surface);
+    max-width: 170px;
+}
+.erpclick-root .ec-profile:hover {
+    border-color: var(--ec-focus);
+}
+.erpclick-root .ec-avatar {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 19px;
+    height: 19px;
+    flex: 0 0 19px;
+    border-radius: 5px;
+    font-size: 10px;
+    font-weight: 700;
+    background: #5135f1;
+    color: #fff;
+}
+.erpclick-root .ec-profile-name {
+    display: block;
+    max-width: 102px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    font-size: 10px;
+    font-weight: 600;
+}
+.erpclick-root .ec-profile-menu {
+    position: absolute;
+    top: calc(100% + 9px);
+    inset-inline-end: 0;
+    width: 210px;
+    z-index: 4;
+    border: 1px solid var(--ec-border);
+    border-radius: 10px;
+    padding: 5px;
+    background: var(--ec-popover);
+    box-shadow: 0 9px 25px rgba(18, 29, 49, .12);
+}
+.erpclick-root .ec-menu-item {
+    display: flex;
+    align-items: center;
+    text-align: start;
+    gap: 9px;
+    min-height: 39px;
+    padding: 7px 9px;
+    border-radius: 6px;
+    width: 100%;
+    font-size: 12px;
+}
+.erpclick-root .ec-menu-item:hover {
+    background: var(--ec-surface);
+}
+.erpclick-root .ec-main {
+    min-width: 0;
+    flex: 1 0 auto;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 36px 20px 45px;
+}
+.erpclick-root .ec-center {
+    width: min(100%, 571px);
+    min-width: 0;
+    margin: 0 auto;
+}
+.erpclick-root .ec-grid {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 23px 14px;
+    align-items: start;
+    justify-items: stretch;
+}
+.erpclick-root .ec-tile {
+    position: relative;
+    width: 100%;
+    min-width: 0;
+    min-height: 100px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 5px 2px 4px;
+    border-radius: 13px;
+    text-align: center;
+    transition: background 150ms ease, transform 150ms ease;
+}
+.erpclick-root .ec-tile:not(:disabled):hover {
+    background: var(--ec-hover);
+    transform: translateY(-2px);
+}
+.erpclick-root .ec-tile:not(:disabled):active {
+    transform: translateY(0) scale(.98);
+}
+.erpclick-root .ec-tile-icon {
+    width: 52px;
+    height: 52px;
+    flex: 0 0 52px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    color: #ffffff;
+    background: linear-gradient(145deg, var(--ec-icon-start, #5135f1), var(--ec-icon-end, #4125d2));
+    border-radius: 13px;
+    box-shadow: 0 3px 7px rgba(24, 36, 55, .10), inset 0 1px 0 rgba(255,255,255,.13);
+    margin-bottom: 8px;
+}
+.erpclick-root .ec-tile-svg {
+    width: 25px;
+    height: 25px;
+}
+.erpclick-root .ec-tile-label {
+    display: block;
+    color: var(--ec-text);
+    font-size: 11.8px;
+    font-weight: 700;
+    line-height: 1.44;
+    min-height: 17px;
+    max-width: 100%;
+    overflow-wrap: anywhere;
+}
+.erpclick-root .ec-tile-description {
+    color: var(--ec-muted);
+    font-size: 9.6px;
+    font-weight: 400;
+    display: block;
+    line-height: 1.6;
+    margin-top: 2px;
+    width: 100%;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+.erpclick-root .ec-tile.is-unavailable .ec-tile-icon {
+    opacity: .52;
+}
+.erpclick-root .ec-tile.is-unavailable .ec-tile-label {
+    color: var(--ec-secondary);
+}
+.erpclick-root .ec-feedback {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    text-align: center;
+    color: var(--ec-secondary);
+    font-size: 13px;
+    padding: 22px 12px;
+}
+.erpclick-root .ec-feedback:empty {
+    display: none;
+}
+.erpclick-root .ec-spinner {
+    width: 18px;
+    height: 18px;
+    border: 2px solid var(--ec-border);
+    border-top-color: var(--ec-focus);
+    border-radius: 50%;
+    animation: ec-spin 750ms linear infinite;
+}
+.erpclick-root .ec-retry {
+    padding: 5px 11px;
+    border-radius: 6px;
+    color: #fff;
+    background: #5135f1;
+    white-space: nowrap;
+}
+@keyframes ec-spin {
+    to { transform: rotate(360deg); }
+}
+@media (min-width: 1500px) {
+    .erpclick-root .ec-center {
+        width: min(100%, 690px);
+    }
+    .erpclick-root .ec-grid {
+        gap: 31px 18px;
+    }
+    .erpclick-root .ec-tile-icon {
+        width: 60px;
+        height: 60px;
+        flex-basis: 60px;
+        border-radius: 15px;
+    }
+    .erpclick-root .ec-tile-label {
+        font-size: 13px;
+    }
+    .erpclick-root .ec-tile-description {
+        font-size: 10.3px;
+    }
+}
+@media (max-width: 820px) {
+    .erpclick-root .ec-header {
+        padding: 8px 14px;
+        grid-template-columns: minmax(90px, 1fr) minmax(160px, 280px) minmax(135px, 1fr);
+        gap: 12px;
+    }
+    .erpclick-root .ec-actions {
+        gap: 4px;
+    }
+    .erpclick-root .ec-profile-name {
+        display: none;
+    }
+    .erpclick-root .ec-profile {
+        padding: 3px 5px;
+    }
+}
+@media (max-width: 610px) {
+    .erpclick-root .ec-header {
+        grid-template-columns: 1fr 1fr;
+        row-gap: 8px;
+    }
+    .erpclick-root .ec-brand {
+        grid-column: 1;
+        grid-row: 1;
+    }
+    .erpclick-root .ec-actions {
+        grid-column: 2;
+        grid-row: 1;
+    }
+    .erpclick-root .ec-search {
+        grid-column: 1 / -1;
+        grid-row: 2;
+        height: 35px;
+    }
+    .erpclick-root .ec-main {
+        align-items: flex-start;
+        padding: 23px 15px 32px;
+    }
+    .erpclick-root .ec-center {
+        width: min(100%, 440px);
+    }
+    .erpclick-root .ec-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 20px 9px;
+    }
+    .erpclick-root .ec-tile-icon {
+        width: 58px;
+        height: 58px;
+        flex-basis: 58px;
+    }
+    .erpclick-root .ec-tile-label {
+        font-size: 12px;
+    }
+}
+@media (max-width: 340px) {
+    .erpclick-root .ec-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+@media (prefers-reduced-motion: reduce) {
+    .erpclick-root .ec-tile {
+        transition: none;
+    }
+    .erpclick-root .ec-spinner {
+        animation: none;
+    }
+}
+
+/* Header controls follow the reference's left-to-right grouping in Arabic. */
+.erpclick-root[dir="rtl"] .ec-actions {
+    direction: ltr;
+    justify-content: flex-start;
+}
+.erpclick-root[dir="rtl"] .ec-profile-menu {
+    direction: rtl;
+    left: 0;
+    right: auto;
+}
+@media (max-width: 420px) {
+    .erpclick-root .ec-fullscreen { display: none; }
+}
+
+/* Main-module drill-down keeps the root launcher free of repeated workspaces. */
+.erpclick-root .ec-group-header {
+    display: flex; align-items: center; gap: 16px; justify-content: space-between;
+    margin: 0 auto 20px; width: min(100%, 620px); padding: 0 10px;
+}
+.erpclick-root .ec-group-header[hidden],
+.erpclick-root .ec-language-feedback[hidden] { display: none !important; }
+.erpclick-root .ec-group-back {
+    display: inline-flex; align-items: center; gap: 7px; font: inherit;
+    color: inherit; border: 1px solid var(--ec-border, #d5dbe5);
+    background: transparent; border-radius: 8px; padding: 8px 12px; cursor: pointer;
+}
+.erpclick-root .ec-group-back:hover { background: rgba(128,128,128,.09); }
+.erpclick-root .ec-group-back:focus-visible { outline: 2px solid #6854ee; outline-offset: 3px; }
+.erpclick-root .ec-group-title { margin: 0; font-size: 16px; font-weight: 650; color: inherit; }
+.erpclick-root .ec-language-feedback { margin: 0 auto 16px; color: #b45309; text-align: center; }
+
+/* Reference-size applications screen. Actual available tiles and navigation
+ * are unchanged. Locally served open-licensed IBM Plex Sans Arabic. */
+@font-face {
+    font-family:"ERPClick Plex Arabic";
+    src:url("../fonts/IBMPlexSansArabic-Regular.ttf") format("truetype");
+    font-weight:400 500;font-display:swap;
+}
+@font-face {
+    font-family:"ERPClick Plex Arabic";
+    src:url("../fonts/IBMPlexSansArabic-SemiBold.ttf") format("truetype");
+    font-weight:600;font-display:swap;
+}
+@font-face {
+    font-family:"ERPClick Plex Arabic";
+    src:url("../fonts/IBMPlexSansArabic-Bold.ttf") format("truetype");
+    font-weight:650 800;font-display:swap;
+}
+.erpclick-root {
+    font-family:"ERPClick Plex Arabic",Inter,Arial,sans-serif;
+    font-size:14px;
+    line-height:1.5;
+}
+.erpclick-root[data-theme="light"] {--ec-background:#f5f7fa;--ec-text:#1c2a40;--ec-muted:#657994;}
+.erpclick-root .ec-header {min-height:50px;padding:7px 24px;grid-template-columns:minmax(140px,1fr) minmax(240px,448px) minmax(210px,1fr);}
+.erpclick-root .ec-header-title {font-size:14px;font-weight:700;}
+.erpclick-root .ec-brand-mark {width:27px;height:27px;}
+.erpclick-root .ec-search {height:32px;}
+.erpclick-root .ec-search-input {font-size:12px;}
+.erpclick-root .ec-profile-name {font-size:12px;max-width:130px;}
+.erpclick-root .ec-main {padding:60px 24px 28px;}
+.erpclick-root .ec-center {width:min(100%,925px);}
+.erpclick-root .ec-grid {gap:38px 18px;}
+.erpclick-root .ec-tile {min-height:145px;padding:4px 3px 5px;gap:0;}
+.erpclick-root .ec-tile-icon {width:80px;height:80px;flex-basis:80px;border-radius:16px;margin-bottom:9px;box-shadow:0 4px 7px rgba(24,36,55,.13);}
+.erpclick-root .ec-tile-svg {width:34px;height:34px;}
+.erpclick-root .ec-tile-label {font-size:15px;font-weight:700;line-height:1.4;min-height:21px;}
+.erpclick-root .ec-tile-description {font-size:12px;line-height:1.5;margin-top:3px;}
+.erpclick-root .ec-group-header {width:100%;}
+@media (max-width:1023px) {
+    .erpclick-root .ec-main {padding:35px 18px;}
+    .erpclick-root .ec-center {width:min(100%,810px);}
+    .erpclick-root .ec-grid {gap:27px 12px;}
+    .erpclick-root .ec-tile {min-height:133px;}
+    .erpclick-root .ec-tile-icon {width:72px;height:72px;flex-basis:72px;border-radius:15px;}
+    .erpclick-root .ec-tile-svg {width:31px;height:31px;}
+    .erpclick-root .ec-tile-label {font-size:14px;}
+    .erpclick-root .ec-tile-description {font-size:11.5px;}
+}
+@media (max-width:820px) {
+    .erpclick-root .ec-header {grid-template-columns:minmax(90px,1fr) minmax(160px,280px) minmax(135px,1fr);padding:8px 14px;}
+}
+@media (max-width:610px) {
+    .erpclick-root .ec-header {grid-template-columns:1fr 1fr;}
+    .erpclick-root .ec-main {padding:24px 13px 30px;}
+    .erpclick-root .ec-center {width:min(100%,460px);}
+    .erpclick-root .ec-grid {gap:24px 9px;}
+    .erpclick-root .ec-tile {min-height:118px;}
+    .erpclick-root .ec-tile-icon {width:64px;height:64px;flex-basis:64px;border-radius:14px;}
+    .erpclick-root .ec-tile-svg {width:28px;height:28px;}
+    .erpclick-root .ec-tile-label {font-size:13px;}
+    .erpclick-root .ec-tile-description {font-size:11px;}
+}
+/* Native Desk pages only. ERPNext retains its DOM, controls, permissions and
+ * layout widths. Use native theme tokens so dark mode and RTL remain native. */
+.ec-interior-page {
+    --ec-accent: #5640ec;
+    --ec-accent-ink: #4f35d8;
+    --ec-accent-wash: #f0edff;
+    --ec-surface: var(--card-bg, #fff);
+    --ec-canvas: #f5f6fa;
+    --ec-line: var(--border-color, #e4e7ed);
+    --ec-text: var(--text-color, #202b3d);
+    --ec-muted: var(--text-muted, #657187);
+    --ec-shadow: 0 3px 12px rgba(26,35,58,.045), 0 1px 2px rgba(26,35,58,.025);
+}
+[data-theme="dark"] .ec-interior-page {
+    --ec-accent: #a69aff;
+    --ec-accent-ink: #b7adff;
+    --ec-accent-wash: #30294c;
+    --ec-surface: var(--card-bg, #202634);
+    --ec-canvas: var(--bg-color, #171c28);
+    --ec-line: var(--border-color, #384153);
+    --ec-text: var(--text-color, #f1f3f8);
+    --ec-muted: var(--text-muted, #b2bbcb);
+    --ec-shadow: 0 3px 12px rgba(0,0,0,.10);
+}
+
+/* A real link next to native breadcrumb navigation. Do not replace its list
+ * or the title-area contents, page back button, indicators or actions. */
+.ec-interior-page .page-head {
+    border-bottom: 1px solid var(--ec-line);
+    box-shadow: 0 1px 4px rgba(29,39,63,.025);
+    background-color: var(--ec-surface);
+}
+.ec-interior-page .page-head .title-area { min-width: 0; }
+.ec-interior-page .ec-home-crumb {
+    display: inline-flex;
+    flex: 0 0 auto;
+    align-items: center;
+    gap: 10px;
+    margin-inline-end: 11px;
+    white-space: nowrap;
+}
+.ec-interior-page .ec-home-link {
+    display: inline-flex; align-items: center; gap: 7px;
+    padding: 5px 9px 5px 6px;
+    border-radius: 8px;
+    color: var(--ec-accent-ink);
+    font-size: 12px; font-weight: 650; line-height: 1.4;
+    text-decoration: none;
+    background: var(--ec-accent-wash);
+    transition: box-shadow .15s ease, background-color .15s ease;
+}
+.ec-interior-page .ec-home-link:hover {
+    color: var(--ec-accent-ink);
+    text-decoration: none;
+    box-shadow: inset 0 0 0 1px var(--ec-accent);
+}
+.ec-interior-page .ec-home-link:focus-visible {
+    outline: 2px solid var(--ec-accent);
+    outline-offset: 3px;
+}
+.ec-interior-page .ec-home-link img { width: 22px; height: 22px; border-radius: 6px; flex: none; }
+.ec-interior-page .ec-home-separator { color: var(--ec-muted); opacity: .85; font-size: 20px; line-height: 1; }
+.ec-interior-page .page-head .navbar-breadcrumbs { min-width: 0; }
+.ec-interior-page .page-head .navbar-breadcrumbs ol { align-items: center; }
+
+/* Workspace dashboards: preserve the authored grid and widgets, upgrade
+ * the surface hierarchy, real KPI cards and interaction states. */
+.ec-workspace-page { background: var(--ec-canvas); }
+.ec-workspace-page .page-body { background: var(--ec-canvas); }
+.ec-workspace-page .layout-main-section { background-color: transparent; }
+.ec-workspace-page .editor-js-container { color: var(--ec-text); }
+.ec-workspace-page .ce-header,
+.ec-workspace-page .widget-group-title,
+.ec-workspace-page .workspace-title {
+    color: var(--ec-text);
+    font-weight: 650;
+    letter-spacing: -.01em;
+}
+.ec-workspace-page .widget {
+    background-color: var(--ec-surface);
+    border: 1px solid var(--ec-line);
+    border-radius: 14px;
+    box-shadow: var(--ec-shadow);
+    transition: border-color .15s ease, box-shadow .15s ease;
+}
+.ec-workspace-page .widget:hover {
+    border-color: color-mix(in srgb, var(--ec-accent) 22%, var(--ec-line));
+    box-shadow: var(--ec-shadow), 0 2px 8px rgba(67,49,170,.04);
+}
+.ec-workspace-page .widget .widget-head .widget-title {
+    color: var(--ec-text); font-weight: 650;
+}
+.ec-workspace-page .widget .widget-subtitle { color: var(--ec-muted); }
+.ec-workspace-page .widget.number-widget-box {
+    border-inline-start: 3px solid var(--ec-accent);
+}
+.ec-workspace-page .number-widget-box .number {
+    font-weight: 700; letter-spacing: -.025em; font-variant-numeric: tabular-nums;
+}
+.ec-workspace-page .widget.shortcut-widget-box {
+    border-radius: 11px;
+}
+.ec-workspace-page .shortcut-widget-box:hover {
+    border-color: var(--ec-accent);
+    background-color: var(--ec-accent-wash);
+}
+.ec-workspace-page .widget a.link-item,
+.ec-workspace-page .widget .link-item {
+    border-radius: 7px;
+    transition: color .12s ease, background-color .12s ease;
+}
+.ec-workspace-page .widget a.link-item:hover,
+.ec-workspace-page .widget .link-item:hover {
+    background-color: var(--ec-accent-wash); color: var(--ec-accent-ink);
+}
+.ec-workspace-page .widget .link-item:focus-visible,
+.ec-workspace-page .widget.shortcut-widget-box:focus-visible {
+    outline: 2px solid var(--ec-accent);
+    outline-offset: 2px;
+}
+
+/* Internal lists/forms: surface polish only. Leave form controls, grid
+ * columns/row heights, list actions, primary buttons and tables untouched. */
+.ec-interior-page:not(.ec-workspace-page) .layout-main-section.frappe-card {
+    border-radius: 12px;
+    border: 1px solid var(--ec-line);
+    box-shadow: var(--ec-shadow);
+}
+.ec-interior-page:not(.ec-workspace-page) .form-section .section-head {
+    color: var(--ec-text); font-weight: 650;
+}
+@media (max-width: 768px) {
+    .ec-interior-page .ec-home-crumb { gap: 5px; margin-inline-end: 6px; }
+    .ec-interior-page .ec-home-link { padding: 4px; }
+    .ec-interior-page .ec-home-label { display: none; }
+    .ec-interior-page .ec-home-separator { font-size: 17px; }
+}
+@media (prefers-reduced-motion: reduce) {
+    .ec-interior-page .widget,
+    .ec-interior-page .ec-home-link { transition: none; }
+}
+
+/* Theme-enabled fallback for cached Desk documents. The standalone
+ * Desk-only stylesheet prevents a first-paint flash on fresh requests. */
+.ec-interior-page .onboarding-widget-box { display: none !important; }
+@supports selector(.ce-block:has(.onboarding-widget-box)) {
+    .ec-interior-page .ce-block:has(.onboarding-widget-box),
+    .ec-interior-page .ce-block:has(> .ce-block__content > [onboarding_name]) {
+        display: none !important;
+    }
+}
+/* ERPClick design system. Scoped to mounted native Desk views only.
+ * No replacement lists, forms, data, filters, actions or native layouts. */
+.ec-interior-page {
+    --ec-brand: #5239e9;
+    --ec-brand-hover: #422bc8;
+    --ec-canvas: #f4f6fa;
+    --ec-input: #f6f8fc;
+    --ec-line: #dce2ed;
+    --ec-text: #202b40;
+    --ec-muted: #63728a;
+    --ec-soft: #eff2f8;
+    --ec-focus: rgba(82,57,233,.23);
+    --ec-radius: 12px;
+    --ec-small-radius: 8px;
+    --ec-shell: 1360px;
+    --ec-shell-gap: 20px;
+}
+[data-theme="dark"] .ec-interior-page {
+    --ec-canvas: #171c27;
+    --ec-input: #262e3d;
+    --ec-line: #384355;
+    --ec-text: #ecf0f7;
+    --ec-muted: #b2bed0;
+    --ec-soft: #252d3b;
+    --ec-focus: rgba(166,154,255,.28);
+}
+.ec-standard-view {
+    background-color: var(--ec-canvas);
+    color: var(--ec-text);
+}
+.ec-standard-view .page-head {
+    background-color: var(--ec-surface);
+    border-bottom: 1px solid var(--ec-line);
+    box-shadow: 0 2px 8px rgba(31,43,72,.04);
+}
+.ec-standard-view .page-head .page-head-content { color: var(--ec-text); }
+.ec-standard-view .page-head .navbar-breadcrumbs { color: var(--ec-muted); }
+.ec-standard-view .page-head .primary-action:not(:disabled):not(.hide):not([hidden]):not(.btn-danger,.btn-destructive,.btn-warning,.btn-success,[data-variant="danger"],[data-variant="destructive"],[data-tone="danger"],[data-color="danger"],[data-color="red"],[data-theme="red"],[data-theme="orange"],[data-theme="yellow"],[data-theme="green"]) {
+    background-color: var(--ec-brand);
+    border-color: var(--ec-brand);
+    color: #fff;
+    border-radius: var(--ec-small-radius);
+}
+.ec-standard-view .page-head .primary-action:not(:disabled):not(.hide):not([hidden]):not(.btn-danger,.btn-destructive,.btn-warning,.btn-success,[data-variant="danger"],[data-variant="destructive"],[data-tone="danger"],[data-color="danger"],[data-color="red"],[data-theme="red"],[data-theme="orange"],[data-theme="yellow"],[data-theme="green"]):hover {
+    background-color: var(--ec-brand-hover);
+    border-color: var(--ec-brand-hover);
+}
+/* Frappe v16 primary action + More Options are a native segmented button.
+ * Only the two native members of a visible, ordinary primary action group
+ * share the Click color. No global dropdown rules or event handlers. */
+.ec-standard-view .page-head .primary-action-group:has(> .primary-action:not(.hide):not([hidden]):not(:disabled):not(.btn-danger,.btn-destructive,.btn-warning,.btn-success,[data-variant="danger"],[data-variant="destructive"],[data-tone="danger"],[data-color="danger"],[data-color="red"],[data-theme="red"],[data-theme="orange"],[data-theme="yellow"],[data-theme="green"])):has(> .primary-action-menu:not(.hide):not([hidden]):not(:disabled)) {
+    gap: 0;
+    align-items: stretch;
+}
+.ec-standard-view .page-head .primary-action-group:has(> .primary-action:not(.hide):not([hidden]):not(:disabled):not(.btn-danger,.btn-destructive,.btn-warning,.btn-success,[data-variant="danger"],[data-variant="destructive"],[data-tone="danger"],[data-color="danger"],[data-color="red"],[data-theme="red"],[data-theme="orange"],[data-theme="yellow"],[data-theme="green"])):has(> .primary-action-menu:not(.hide):not([hidden]):not(:disabled)) > :is(.primary-action,.primary-action-menu) {
+    background-color: var(--ec-brand);
+    border: 1px solid var(--ec-brand);
+    color: #fff;
+    min-height: 28px;
+    align-self: stretch;
+    box-shadow: none;
+    margin-inline: 0;
+    border-radius: 0;
+}
+.ec-standard-view .page-head .primary-action-group:has(> .primary-action:not(.hide):not([hidden]):not(:disabled):not(.btn-danger,.btn-destructive,.btn-warning,.btn-success,[data-variant="danger"],[data-variant="destructive"],[data-tone="danger"],[data-color="danger"],[data-color="red"],[data-theme="red"],[data-theme="orange"],[data-theme="yellow"],[data-theme="green"])):has(> .primary-action-menu:not(.hide):not([hidden]):not(:disabled)) > .primary-action {
+    border-start-start-radius: var(--ec-small-radius);
+    border-end-start-radius: var(--ec-small-radius);
+}
+.ec-standard-view .page-head .primary-action-group:has(> .primary-action:not(.hide):not([hidden]):not(:disabled):not(.btn-danger,.btn-destructive,.btn-warning,.btn-success,[data-variant="danger"],[data-variant="destructive"],[data-tone="danger"],[data-color="danger"],[data-color="red"],[data-theme="red"],[data-theme="orange"],[data-theme="yellow"],[data-theme="green"])):has(> .primary-action-menu:not(.hide):not([hidden]):not(:disabled)) > .primary-action-menu {
+    border-start-end-radius: var(--ec-small-radius);
+    border-end-end-radius: var(--ec-small-radius);
+    border-inline-start-color: rgba(255,255,255,.3);
+    min-width: 28px;
+}
+.ec-standard-view .page-head .primary-action-group:has(> .primary-action:not(.hide):not([hidden]):not(:disabled):not(.btn-danger,.btn-destructive,.btn-warning,.btn-success,[data-variant="danger"],[data-variant="destructive"],[data-tone="danger"],[data-color="danger"],[data-color="red"],[data-theme="red"],[data-theme="orange"],[data-theme="yellow"],[data-theme="green"])):has(> .primary-action-menu:not(.hide):not([hidden]):not(:disabled)) > :is(.primary-action,.primary-action-menu):is(:hover,[aria-expanded="true"]) {
+    background-color: var(--ec-brand-hover);
+}
+.ec-standard-view .page-head .secondary-action:not(.btn-danger),
+.ec-standard-view .page-head .btn-default,
+.ec-standard-view .page-head .btn-secondary {
+    border-radius: var(--ec-small-radius);
+}
+.ec-standard-view .page-head .btn:focus-visible,
+.ec-standard-view .page-head .es-button:focus-visible {
+    outline: 2px solid var(--ec-accent);
+    outline-offset: 2px;
+}
+.ec-standard-view .page-body {
+    width: calc(100% - 2 * var(--ec-shell-gap));
+    max-width: none;
+    margin-inline: auto;
+    margin-block-end: 24px;
+    padding-inline: 0;
+    background: transparent;
+}
+.ec-standard-view.ec-view-form { --page-max-width: 100%; }
+.ec-standard-view.ec-view-report { --ec-shell: 1680px; }
+/* Lists: the actual filter bar, native header, results, selection and
+ * pagination become coherent surfaces. No row-height or column-size change. */
+.ec-standard-view .layout-main-section.frappe-card {
+    background: var(--ec-surface);
+    border: 1px solid var(--ec-line);
+    border-radius: var(--ec-radius);
+    box-shadow: var(--ec-shadow);
+}
+.ec-view-list .page-form,
+.ec-view-report .page-form,
+.ec-view-list .standard-filter-section {
+    background-color: var(--ec-surface);
+    border-color: var(--ec-line);
+}
+.ec-view-list .page-form,
+.ec-view-report .page-form {
+    border-bottom: 1px solid var(--ec-line);
+}
+.ec-view-list .frappe-list .result-container {
+    background-color: var(--ec-surface);
+    border-color: var(--ec-line);
+}
+.ec-view-list .frappe-list .list-row-head,
+.ec-view-list .frappe-list .list-row-head .level-right {
+    background-color: var(--ec-soft);
+    color: var(--ec-muted);
+    font-weight: 650;
+}
+.ec-view-list .frappe-list .list-row:not(.list-row-head) {
+    border-color: var(--ec-line);
+}
+.ec-view-list .frappe-list .list-row-container:not(:has(.list-row-head)):not(:has(input:checked)):hover,
+.ec-view-list .frappe-list .list-row-container:not(:has(.list-row-head)):not(:has(input:checked)):hover .level-right {
+    background-color: color-mix(in srgb, var(--ec-accent-wash) 50%, var(--ec-surface));
+}
+.ec-view-list .frappe-list .list-subject a {
+    color: var(--ec-text);
+    font-weight: 620;
+}
+.ec-view-list .frappe-list .list-subject a:hover { color: var(--ec-accent-ink); }
+.ec-view-list .frappe-list .list-paging-area,
+.ec-view-report .report-wrapper .list-paging-area {
+    background: var(--ec-surface);
+    border-top: 1px solid var(--ec-line);
+}
+.ec-standard-view input[type="checkbox"] { accent-color: var(--ec-brand); }
+.ec-view-list .layout-side-section .list-sidebar,
+.ec-view-form .layout-side-section .form-sidebar {
+    color: var(--ec-text);
+}
+.ec-view-list .list-sidebar .sidebar-section,
+.ec-view-form .form-sidebar .sidebar-section {
+    background-color: var(--ec-surface);
+    border-radius: var(--ec-small-radius);
+}
+
+/* Forms: original field order, sections, conditional visibility, required
+ * indicators and child-grid behavior remain. Only surfaces, ink and focus. */
+.ec-view-form .std-form-layout > .form-layout > .form-page,
+.ec-view-form .std-form-layout > .form-layout > .form-tab-content {
+    background: var(--ec-surface);
+    border-radius: var(--ec-radius);
+}
+.ec-view-form .form-layout .form-section.card-section:not(.hide-border),
+.ec-view-form .form-layout .form-dashboard-section {
+    border-bottom-color: var(--ec-line);
+}
+.ec-view-form .form-page > .form-section.card-section:not(.hide-border),
+.ec-view-form .form-tab-content .tab-pane > .form-section.card-section:not(.hide-border) {
+    margin-block: 8px;
+    padding-block-end: 6px;
+    border-radius: var(--ec-radius);
+    background-color: color-mix(in srgb, var(--ec-input) 34%, var(--ec-surface));
+    box-shadow: inset 0 0 0 1px var(--ec-line);
+}
+.ec-view-form .form-layout .form-section .section-head,
+.ec-view-form .form-layout .form-dashboard-section .section-head {
+    color: var(--ec-text);
+    font-weight: 680;
+}
+.ec-view-form .form-layout .form-section .section-head:not(.collapsed) {
+    background: color-mix(in srgb, var(--ec-soft) 55%, var(--ec-surface));
+    border-radius: var(--ec-small-radius);
+}
+.ec-view-form .form-layout .control-label:not(.text-danger) {
+    color: var(--ec-muted);
+    font-weight: 570;
+}
+.ec-view-form .form-layout .form-section .section-body {
+    /* Native widths, column sizing, nesting and collapsed states preserved. */
+    border-color: var(--ec-line);
+}
+.ec-view-form .form-tabs-list {
+    background-color: var(--ec-surface);
+    border-bottom-color: var(--ec-line);
+}
+.ec-view-form .form-tabs .nav-link { color: var(--ec-muted); }
+.ec-view-form .form-tabs .nav-link.active {
+    color: var(--ec-accent-ink);
+    border-bottom-color: var(--ec-accent);
+    font-weight: 650;
+}
+.ec-view-form .form-sidebar {
+    background-color: var(--ec-surface);
+    border: 1px solid var(--ec-line);
+    border-radius: var(--ec-radius);
+}
+.ec-view-form .form-footer .timeline,
+.ec-view-form .form-footer .comment-box {
+    background-color: var(--ec-surface);
+    border-radius: var(--ec-radius);
+}
+.ec-view-form .form-grid {
+    border-color: var(--ec-line);
+    border-radius: var(--ec-small-radius);
+    background-color: var(--ec-surface);
+}
+.ec-view-form .form-grid .grid-heading-row,
+.ec-view-form .form-grid .grid-heading-row .grid-row {
+    background: var(--ec-soft);
+    color: var(--ec-muted);
+    font-weight: 650;
+}
+.ec-view-form .form-grid .grid-body .grid-row,
+.ec-view-form .form-grid .grid-body .data-row {
+    border-color: var(--ec-line);
+}
+.ec-view-form .form-grid .grid-body .grid-row:not(:has(input:checked)):not(.grid-row-open):hover {
+    background-color: color-mix(in srgb, var(--ec-accent-wash) 35%, var(--ec-surface));
+}
+.ec-view-form .grid-footer { color: var(--ec-muted); }
+
+/* Native inputs only, including filters; never change their dimensions,
+ * required styling, invalid state, link buttons, dropdowns, or editors. */
+.ec-standard-view :is(input.form-control:not([type="checkbox"]):not([type="radio"]):not([type="file"]):not([type="range"]), select.form-control, textarea.form-control):not(.is-invalid):not(.has-error):not(.invalid):not([aria-invalid="true"]):not(.has-error *):not(.has-danger *) {
+    border: 1px solid var(--ec-line);
+    border-radius: var(--ec-small-radius);
+    background-color: var(--ec-input);
+    color: var(--ec-text);
+    box-shadow: none;
+}
+.ec-standard-view :is(input.form-control, select.form-control, textarea.form-control):not([type="checkbox"]):not([type="radio"]):not([type="file"]):not([type="range"]):not(:disabled):not([readonly]):not(.is-invalid):not(.has-error):not(.invalid):not([aria-invalid="true"]):not(.has-error *):not(.has-danger *):focus {
+    border-color: var(--ec-accent);
+    box-shadow: 0 0 0 2px var(--ec-focus);
+}
+.ec-standard-view :is(input.form-control,select.form-control,textarea.form-control):is(:disabled,[readonly]),
+.ec-standard-view .like-disabled-input {
+    background-color: var(--ec-soft);
+    color: var(--ec-muted);
+    border-radius: var(--ec-small-radius);
+}
+.ec-standard-view :is(input.form-control,textarea.form-control)::placeholder { color: var(--ec-muted); opacity: .77; }
+.ec-standard-view .awesomplete > ul { border-radius: var(--ec-small-radius); }
+
+/* Native report data tables, charts and their controls retain all dimensions,
+ * calculations, horizontal scrolling and virtualized cells. */
+.ec-view-report .report-wrapper {
+    background-color: var(--ec-surface);
+    border-radius: var(--ec-radius);
+}
+.ec-view-report .datatable .dt-header,
+.ec-view-report .datatable .dt-row-header,
+.ec-view-report .datatable .dt-cell--header {
+    background-color: var(--ec-soft);
+    color: var(--ec-muted);
+    font-weight: 650;
+}
+.ec-view-report .datatable .dt-cell { border-color: var(--ec-line); }
+.ec-view-report .report-summary .summary-item {
+    border-color: var(--ec-line);
+    border-radius: var(--ec-small-radius);
+}
+.ec-view-workspace .widget,
+.ec-view-workspace .widget.shortcut-widget-box { border-radius: var(--ec-radius); }
+
+@media (max-width: 960px) {
+    .ec-standard-view { --ec-shell-gap: 12px; }
+    .ec-standard-view .page-body { margin-block-end: 14px; }
+}
+
+/* ERPClick single sidebar. The existing Frappe container is the only
+ * navigation column. These overrides activate only after a successful mount.
+ * Do not hide .layout-side-section, .form-sidebar or .list-sidebar. */
+@media screen and (min-width: 768px) {
+    /* Lock only the successfully mounted desktop shell, not login/print/POS.
+       The document must never become a second scroll viewport. */
+    html.ec-viewport-lock {
+        width: 100% !important;
+        height: 100% !important;
+        min-width: 0 !important;
+        min-height: 0 !important;
+        max-width: 100% !important;
+        max-height: 100% !important;
+        margin: 0 !important;
+        padding: 0 !important;
+        overflow: hidden !important;
+        overflow: clip !important;
+        overscroll-behavior: none;
+    }
+    body.ec-unified-nav {
+        display: block !important;
+        position: fixed !important;
+        top: 0 !important;
+        right: 0 !important;
+        bottom: 0 !important;
+        left: 0 !important;
+        width: auto !important;
+        height: auto !important;
+        min-width: 0 !important;
+        min-height: 0 !important;
+        max-width: 100% !important;
+        max-height: 100% !important;
+        margin: 0 !important;
+        padding: 0 !important;
+        box-sizing: border-box;
+        overflow: hidden !important;
+        overflow: clip !important;
+        overscroll-behavior: none;
+        --ec-menu-width: 264px;
+        --ec-menu-bg: var(--card-bg, #fff);
+        --ec-menu-ink: var(--text-color, #202b40);
+        --ec-menu-muted: var(--text-muted, #64738b);
+        --ec-menu-line: var(--border-color, #dce2ed);
+        --ec-menu-soft: #f4f6fa;
+        --ec-menu-active: #5239e9;
+        --ec-menu-wash: #eeebff;
+        --ec-menu-accent: #5239e9;
+    }
+    [data-theme="dark"] body.ec-unified-nav, body[data-theme="dark"].ec-unified-nav {
+        --ec-menu-bg: var(--card-bg, #202634);
+        --ec-menu-soft: #292f40;
+        --ec-menu-wash: #37305b;
+        --ec-menu-accent: #b7adff;
+    }
+    body.ec-unified-nav.ec-viewport-compact {--ec-menu-width:64px;}
+    body.ec-unified-nav > #desk-dock,
+    body.ec-unified-nav > .dock {display:none !important;}
+    body.ec-unified-nav > .main-section {
+        /* Explicit viewport insets: no dependency on native body flex sizing,
+           direction, extra siblings, dock classes, or stale inline offsets. */
+        position: fixed !important;
+        top: 0 !important;
+        bottom: 0 !important;
+        left: var(--ec-menu-width) !important;
+        right: 0 !important;
+        width: auto !important;
+        height: auto !important;
+        min-width: 0 !important;
+        min-height: 0 !important;
+        max-width: calc(100% - var(--ec-menu-width)) !important;
+        max-height: 100% !important;
+        margin: 0 !important;
+        padding-inline: 0 !important;
+        transform: none !important;
+        box-sizing: border-box;
+        /* Native vertical content scroll; horizontal scroll belongs to its data viewport. */
+        overflow-x: hidden !important;
+        overflow-y: auto !important;
+        overscroll-behavior: contain;
+    }
+    body.ec-unified-nav > .ec-native-shell {
+        --sidebar-width: var(--ec-menu-width);
+        display: flex !important;
+        width: var(--ec-menu-width) !important;
+        min-width: 0 !important;
+        max-width: var(--ec-menu-width) !important;
+        height: auto !important;
+        min-height: 0 !important;
+        max-height: 100% !important;
+        flex-direction: column !important;
+        align-items: stretch !important;
+        justify-content: flex-start !important;
+        margin: 0 !important;
+        padding: 0 !important;
+        position: fixed !important;
+        top: 0 !important;
+        bottom: 0 !important;
+        left: 0 !important;
+        right: auto !important;
+        transform: none !important;
+        z-index: 20;
+        box-sizing: border-box;
+    }
+    body.ec-unified-nav.ec-viewport-rtl > .main-section {
+        left: 0 !important;
+        right: var(--ec-menu-width) !important;
+    }
+    body.ec-unified-nav.ec-viewport-rtl > .ec-native-shell {
+        left: auto !important;
+        right: 0 !important;
+    }
+    body.ec-unified-nav > .ec-native-shell > .body-sidebar {
+        width: 100% !important;
+        flex: 1 1 auto !important;
+        height: 100% !important;
+        min-height: 0 !important;
+        max-height: 100%;
+        max-width: 100%;
+        margin: 0 !important;
+        padding: 0 !important;
+        gap: 0 !important;
+        justify-content: flex-start !important;
+        align-items: stretch !important;
+        transform: none !important;
+        position: relative !important;
+        inset: auto !important;
+        border: 0 !important;
+        border-inline-end: 1px solid var(--ec-menu-line) !important;
+        background: var(--ec-menu-bg) !important;
+        display: flex !important;
+        flex-direction: column;
+        overflow: hidden;
+        transition: none !important;
+        box-sizing: border-box;
+    }
+    body.ec-unified-nav > .ec-native-shell > .body-sidebar > * {
+        opacity: 1 !important;
+        transform:none !important;
+        transition: none !important;
+    }
+    /* v16.31 and other pre-Dock builds have a 100vh placeholder
+     * preceding the panel. With the panel in flow it MUST NOT occupy space.
+     * Do not delete it: native/mobile layout gets it back when unmounted. */
+    body.ec-unified-nav > .ec-native-shell > .body-sidebar-placeholder {
+        display: none !important;
+    }
+    body.ec-unified-nav > .ec-native-shell > .body-sidebar > .sidebar-toggle-btn,
+    body.ec-unified-nav > .ec-native-shell > .body-sidebar > .sidebar-resize-handle {
+        display: none !important;
+    }
+    .ec-native-shell > .sidebar-edge,
+    .ec-native-shell > .sidebar-collapse-arrow,
+    .ec-native-shell > .overlay,
+    .ec-native-shell > .body-sidebar > .sidebar-header,
+    .ec-native-shell > .body-sidebar > .body-sidebar-cards,
+    .ec-native-shell .body-sidebar-bottom .promotional-banners {display:none !important;}
+    .ec-native-shell:not(.ec-native-mode) .body-sidebar-top,
+    .ec-native-shell.ec-sidebar-compact .body-sidebar-top {display:none !important;}
+    /* Older native notification menus are positioned next to the panel,
+     * not portaled to body. The legacy panel must not clip them. */
+    body.ec-unified-nav > .ec-native-shell.ec-legacy-shell > .body-sidebar {
+        overflow: visible;
+    }
+    body.ec-unified-nav .ec-native-shell .standard-items-sections {
+        flex: 0 0 auto;
+        padding: 7px 12px;
+        border-top: 1px solid var(--ec-menu-line);
+        order: 2;
+    }
+    body.ec-unified-nav .ec-native-shell .body-sidebar-bottom { order: 3; }
+    .ec-native-shell.ec-native-mode:not(.ec-sidebar-compact) .body-sidebar-top {
+        display:flex !important; flex:1 1 0; min-height:0; overflow-y:auto;
+    }
+    /* Restore native utilities and account menu otherwise hidden by a pinned dock. */
+    body.ec-unified-nav .ec-native-shell .standard-items-band {
+        display:block !important; flex:0 0 auto; padding:7px 12px;
+        border-top:1px solid var(--ec-menu-line);
+    }
+    body.ec-unified-nav .ec-native-shell .standard-items-band > :is(.navbar-modal-search-mobile,.sidebar-notification,.sidebar-flow):not(.hidden):not([hidden]) {display:flex !important;}
+    body.ec-unified-nav .ec-native-shell .body-sidebar-bottom {display:block !important; flex:0 0 auto; padding:4px 10px 10px; border-top:1px solid var(--ec-menu-line);}
+    body.ec-unified-nav .ec-native-shell .dropdown-navbar-user:not(.hidden) {display:block !important;}
+    body.ec-unified-nav .ec-native-shell:not(.ec-sidebar-compact) :is(.sidebar-item-label,.avatar-name-email) {
+        width:auto !important; min-width:0; opacity:1 !important; flex:1 1 auto;
+        margin-inline-start:8px !important;
+    }
+    body.ec-unified-nav .ec-native-shell:not(.ec-sidebar-compact) :is(.sidebar-item-suffix,.sidebar-item-control) {
+        width:auto !important; min-width:0; opacity:1 !important; flex:0 0 auto;
+    }
+    body.ec-unified-nav .ec-native-shell:not(.ec-sidebar-compact) .avatar-name-email {display:flex !important; flex-direction:column;}
+    body.ec-unified-nav .ec-native-shell:not(.ec-sidebar-compact) .sidebar-user-button {width:100% !important;}
+    .ec-native-shell .sidebar-panel {inset-inline-start:var(--ec-menu-width) !important; inset-inline-end:auto !important;}
+    .ec-unified-menu {
+        display:flex; flex:1 1 0; min-height:0; min-width:0; flex-direction:column;
+        order:0;
+        padding: 16px 12px 8px; gap:12px;
+        color:var(--ec-menu-ink); font:inherit; font-size:13px; background:var(--ec-menu-bg);
+    }
+    .ec-unified-menu [hidden] {display:none !important;}
+    .ec-native-shell.ec-native-mode .ec-unified-menu {flex:0 0 auto;}
+    .ec-native-shell .ec-unified-menu > :not(.ec-nav-links) {flex-shrink:0;}
+    .ec-native-shell .body-sidebar-top {order:1;}
+    .ec-native-shell .standard-items-band {order:2;}
+    .ec-nav-brand {display:flex; align-items:center; gap:9px; min-height:38px; padding:0 3px 8px; border-bottom:1px solid var(--ec-menu-line);}
+    .ec-nav-logo {width:32px;height:32px;border-radius:9px;flex:none;}
+    .ec-nav-brand-name {font-size:17px; font-weight:750; letter-spacing:-.5px; line-height:1.2;}
+    .ec-nav-collapse {margin-inline-start:auto;display:grid;place-items:center;width:29px;height:29px;flex:none;background:transparent;border:1px solid var(--ec-menu-line);border-radius:7px;color:var(--ec-menu-muted);cursor:pointer;}
+    .ec-unified-menu svg {width:18px;height:18px;flex:none;}
+    .ec-nav-home {display:flex;align-items:center;gap:9px;width:100%;padding:11px 12px;border:1px solid var(--ec-menu-line);border-radius:9px;background:var(--ec-menu-wash);color:var(--ec-menu-accent);font:inherit;font-weight:700;cursor:pointer;text-align:start;}
+    .ec-nav-controls {display:flex;flex-direction:column;gap:7px;}
+    .ec-nav-label {font-size:11px;font-weight:650;color:var(--ec-menu-muted);margin:0;padding-inline:2px;}
+    .ec-nav-select {
+        width:100%;min-width:0;min-height:39px;padding:8px 9px;box-sizing:border-box;
+        background:var(--ec-menu-bg);color:var(--ec-menu-ink);font:inherit;font-weight:650;
+        border:1px solid var(--ec-menu-line);border-radius:8px;cursor:pointer;
+    }
+    .ec-nav-search {display:flex;align-items:center;gap:8px;min-height:36px;padding:0 9px;border:1px solid var(--ec-menu-line);border-radius:8px;background:var(--ec-menu-soft);color:var(--ec-menu-muted);}
+    .ec-nav-search svg {width:15px;height:15px;}
+    .ec-nav-search-input {width:100%;min-width:0;padding:7px 0;border:0;outline:0;background:transparent;color:var(--ec-menu-ink);font:inherit;}
+    .ec-nav-search:focus-within {border-color:var(--ec-menu-active);box-shadow:0 0 0 2px rgba(82,57,233,.12);}
+    .ec-nav-links {flex:1 1 0;min-height:0;overflow-y:auto;overflow-x:hidden;overscroll-behavior:contain;scrollbar-width:thin;padding:0 1px;}
+    .ec-nav-group {margin-block-end:7px;}
+    .ec-nav-group-toggle {display:flex;align-items:center;justify-content:space-between;gap:8px;width:100%;padding:10px 8px 6px;border:0;background:transparent;color:var(--ec-menu-muted);font:inherit;font-size:11px;font-weight:750;cursor:pointer;text-align:start;}
+    .ec-nav-chevron {font-size:15px;line-height:1;transition:transform .15s;}
+    .ec-nav-group-toggle[aria-expanded="true"] .ec-nav-chevron {transform:rotate(180deg);}
+    .ec-nav-group-content {display:flex;flex-direction:column;gap:2px;}
+    .ec-nav-link {display:flex;align-items:center;gap:9px;width:100%;min-height:35px;padding:8px 9px;border:0;border-radius:7px;text-align:start;background:transparent;color:var(--ec-menu-ink);font:inherit;line-height:1.45;cursor:pointer;min-width:0;}
+    .ec-nav-link svg {color:var(--ec-menu-muted);width:17px;height:17px;}
+    .ec-nav-link-label {min-width:0;overflow-wrap:anywhere;}
+    .ec-nav-link:hover,.ec-nav-collapse:hover {background:var(--ec-menu-soft);}
+    .ec-nav-link.is-active {background:var(--ec-menu-wash);color:var(--ec-menu-accent);font-weight:700;box-shadow:inset 3px 0 0 var(--ec-menu-active);}
+    .ec-menu-rtl .ec-nav-link.is-active {box-shadow:inset -3px 0 0 var(--ec-menu-active);}
+    .ec-nav-link.is-active svg {color:var(--ec-menu-accent);}
+    .ec-nav-more {display:block;width:100%;padding:9px 6px;border:0;border-top:1px solid var(--ec-menu-line);background:transparent;color:var(--ec-menu-accent);font:inherit;font-weight:600;font-size:12px;cursor:pointer;text-align:start;}
+    .ec-nav-empty {margin:12px 4px;color:var(--ec-menu-muted);font-size:12px;}
+    .ec-unified-menu :is(button,select):focus-visible {outline:2px solid var(--ec-menu-active);outline-offset:2px;}
+    .ec-native-shell.ec-sidebar-compact .ec-unified-menu {padding:10px 8px;gap:8px;flex:1 1 auto;}
+    .ec-native-shell.ec-sidebar-compact .ec-nav-brand {flex-direction:column;padding:0 0 8px;gap:8px;}
+    .ec-native-shell.ec-sidebar-compact .ec-nav-collapse {margin-inline-start:0;}
+    .ec-native-shell.ec-sidebar-compact :is(.ec-nav-brand-name,.ec-nav-home-label,.ec-nav-controls,.ec-nav-links,.ec-nav-more,.standard-items-band,.standard-items-sections,.avatar-name-email) {display:none !important;}
+    .ec-native-shell.ec-sidebar-compact .ec-nav-home {justify-content:center;padding:10px 0;}
+    .ec-native-shell.ec-sidebar-compact .sidebar-user-button {width:40px !important;}
+}
+/* The form is the original Frappe form. Improve hierarchy, not field geometry. */
+
+.ec-view-form .form-layout .form-section .section-head {letter-spacing:0;}
+.ec-view-form .form-layout .form-section:not(.hide-border) {border-color:var(--ec-line);}
+.ec-view-form .form-grid .grid-heading-row {border-radius:var(--ec-small-radius) var(--ec-small-radius) 0 0;}
+.ec-view-form .form-footer {margin-block-start:14px;}
+@media (prefers-reduced-motion:reduce){.ec-unified-menu *, .ec-standard-view * {scroll-behavior:auto;}}
+
+@media (min-width: 768px) and (max-width: 1100px) {
+    body.ec-unified-nav {--ec-menu-width:224px;}
+}
+.ec-native-shell.ec-sidebar-compact .ec-nav-collapse svg {transform:rotate(180deg);}
+
+.ec-module-crumb-wrap {display:inline-flex;align-items:center;gap:9px;min-width:0;}
+.ec-module-crumb {
+    appearance:none;background:none;border:0;padding:3px 0;
+    color:var(--ec-muted);font:inherit;font-weight:600;font-size:12px;
+    white-space:nowrap;cursor:pointer;
+}
+.ec-module-crumb:hover {color:var(--ec-accent-ink);}
+.ec-module-crumb:focus-visible {outline:2px solid var(--ec-accent);outline-offset:2px;border-radius:4px;}
+.ec-unified-menu[dir="rtl"] {font-family:"ERPClick Arabic",Tahoma,Arial,sans-serif;}
+@media (max-width:1100px){.ec-module-crumb-wrap{display:none;}}
+
+
+/* Only the additional, permission-gated invoice shortcut in the native
+ * header. Keep all existing toolbar buttons and sidebar actions untouched. */
+.ec-view-form .page-head .standard-actions > .ec-print-toolbar-btn {
+    display:inline-flex;
+    align-items:center;
+    justify-content:center;
+    gap:6px;
+    flex:0 0 auto;
+    min-height:28px;
+    padding:4px 10px;
+    border:1px solid var(--ec-line);
+    border-radius:var(--ec-small-radius);
+    background:var(--ec-surface,#fff);
+    color:var(--ec-brand);
+    font:inherit;
+    font-size:12px;
+    font-weight:600;
+    line-height:1.35;
+    white-space:nowrap;
+    cursor:pointer;
+}
+.ec-view-form .page-head .standard-actions > .ec-print-toolbar-btn:hover {
+    background:var(--ec-soft);
+    border-color:var(--ec-brand);
+}
+.ec-view-form .page-head .standard-actions > .ec-print-toolbar-btn:focus-visible {
+    outline:2px solid var(--ec-brand);
+    outline-offset:2px;
+}
+.ec-print-toolbar-btn svg {width:15px;height:15px;flex:none;}
+[data-theme="dark"] .ec-view-form .page-head .standard-actions > .ec-print-toolbar-btn {
+    color:var(--ec-accent-ink,#c4b5fd);
+}
+@media (max-width: 540px) {
+    .ec-view-form .page-head .standard-actions > .ec-print-toolbar-btn {
+        padding-inline:7px;gap:4px;
+    }
+    .ec-view-form .page-head .standard-actions > .ec-print-toolbar-btn .ec-print-toolbar-label {
+        /* Accessible name remains on the button when the header is narrow. */
+        position:absolute;width:1px;height:1px;padding:0;margin:-1px;
+        overflow:hidden;clip-path:inset(50%);white-space:nowrap;
+    }
+}
+
+/* Layout compatibility, not a new design. Frappe's 80% no-shrink wrapper
+ * and the workspace --page-max-width cap predate the Click side panel.
+ * Bound the inner flex boxes to the actual available width instead of vw.
+ * Do not size native rows, cells, form columns, grids or report internals. */
+@media screen and (min-width: 768px) {
+    body.ec-unified-nav > .main-section > .page-container.ec-standard-view,
+    body.ec-unified-nav > .main-section .ec-standard-view .page-body,
+    body.ec-unified-nav > .main-section .ec-standard-view .page-wrapper,
+    body.ec-unified-nav > .main-section .ec-standard-view .page-content,
+    body.ec-unified-nav > .main-section .ec-standard-view .layout-main,
+    body.ec-unified-nav > .main-section .ec-standard-view .layout-main-section-wrapper,
+    body.ec-unified-nav > .main-section .ec-standard-view .layout-main-section {
+        min-width: 0;
+        max-width: 100%;
+        box-sizing: border-box;
+    }
+    body.ec-unified-nav .ec-standard-view:not(.ec-invoice-form) .layout-main > .layout-main-section-wrapper {
+        flex-shrink: 1;
+    }
+    body.ec-unified-nav .ec-standard-view:not(.ec-view-form) .layout-main > .layout-main-section-wrapper {
+        width: auto;
+        flex: 1 1 0%;
+    }
+    body.ec-unified-nav .ec-view-workspace {
+        --page-max-width: 100%;
+    }
+    body.ec-unified-nav .ec-view-workspace .page-body .layout-main {
+        width: 100%;
+        max-width: 100%;
+        margin-inline: 0;
+    }
+    body.ec-unified-nav .ec-view-list .page-form,
+    body.ec-unified-nav .ec-view-report .page-form {
+        min-width: 0;
+        max-width: 100%;
+        flex-wrap: wrap;
+    }
+    body.ec-unified-nav .ec-view-list .frappe-list,
+    body.ec-unified-nav .ec-view-list .frappe-list .result-container,
+    body.ec-unified-nav .ec-view-report .report-wrapper {
+        min-width: 0;
+        max-width: 100%;
+    }
+    body.ec-unified-nav .ec-view-list .layout-main-section-wrapper:not(.disable-scrolling) .frappe-list .result-container {
+        overflow-x: auto;
+        overscroll-behavior-x: contain;
+    }
+    /* Existing datatable owns report scrolling. Do not add a competing
+       scroll container around the virtualized table or child grids. */
+}
+/* Shared Sales and Purchase Invoice layout from the approved ERPClick mockup.
+ * Scope is the validated native invoice page and its primary layout.
+ * Never replace fields, buttons, rows, tabs, dialogs or calculations. */
+.ec-invoice-form {
+    --ec-invoice-surface:var(--ec-surface,#fff);
+    --ec-invoice-ink:var(--ec-text,#182338);
+    --ec-invoice-muted:var(--ec-muted,#64738b);
+    --ec-invoice-line:var(--ec-line,#dfe5ef);
+    --ec-invoice-accent:var(--ec-brand,#5137ed);
+    --ec-invoice-wash:var(--ec-accent-wash,#eeebff);
+    --ec-invoice-accent-ink:var(--ec-accent-ink,#5137ed);
+    --ec-invoice-radius:11px;
+    --page-max-width:100%;
+}
+.ec-invoice-form:dir(rtl) .ec-invoice-layout {
+    font-family:"ERPClick Plex Arabic","ERPClick Arabic",Tahoma,Arial,sans-serif;
+}
+.ec-invoice-form .ec-invoice-layout [hidden] {display:none!important;}
+/* Use the full content width. Record tools are still the native sidebar
+ * elements, but appear underneath instead of competing with module navigation. */
+.ec-invoice-form .page-body .layout-main.layout-two-column {
+    display:flex;flex-direction:column;align-items:stretch;gap:14px;
+}
+.ec-invoice-form .page-body .layout-main > .layout-main-section-wrapper {
+    width:100%;max-width:100%;min-width:0;flex:0 0 auto;
+}
+.ec-invoice-form .page-body .layout-main > .layout-main-section-wrapper > .layout-main-section {
+    background:transparent;border:none;box-shadow:none;
+}
+@media (min-width:992px) {
+    .ec-invoice-form .page-body .layout-main > .layout-side-section:not(.hide-sidebar):not(.hide):not(.hidden) {
+        position:relative;inset:auto;width:100%;max-width:100%;min-width:0;
+        flex:0 0 auto;margin:0;padding:0;
+    }
+    .ec-invoice-form .page-body .layout-main > .layout-side-section .form-sidebar:not(.hide):not(.hidden):not([hidden]) {
+        position:static;inset:auto;width:100%;max-width:100%;max-height:none;
+        height:auto;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));
+        align-items:start;gap:10px;padding:14px;overflow:visible;
+        border:1px solid var(--ec-invoice-line);border-radius:var(--ec-invoice-radius);
+        background:var(--ec-invoice-surface);box-shadow:var(--ec-shadow);
+    }
+    .ec-invoice-form .form-sidebar > .sidebar-section {
+        min-width:0;max-width:100%;padding:9px;border-radius:8px;
+        border:1px solid var(--ec-invoice-line)!important;
+    }
+    .ec-invoice-form .form-sidebar > .form-attachments,
+    .ec-invoice-form .form-sidebar > .sidebar-meta-details {grid-column:1/-1;}
+    .ec-invoice-form .form-sidebar .form-attachments .attachments-actions {padding-block:4px;}
+}
+/* Native form title, breadcrumbs and original toolbar above this title remain
+ * intact. All actions (save, submit, cancel, payment, print, workflow) are native. */
+.ec-invoice-form .ec-invoice-document-head {
+    display:flex;align-items:center;gap:11px;padding:12px 2px 15px;
+    color:var(--ec-invoice-ink);
+}
+.ec-invoice-form .ec-invoice-document-mark {
+    width:43px;height:43px;flex:none;display:grid;place-items:center;
+    background:var(--ec-invoice-wash);color:var(--ec-invoice-accent-ink);
+    border-radius:11px;
+}
+.ec-invoice-form .ec-invoice-document-mark svg {width:23px;height:23px;}
+.ec-invoice-form .ec-invoice-document-title {font-size:21px;line-height:1.4;font-weight:700;margin:0;color:var(--ec-invoice-ink);}
+.ec-invoice-form .ec-invoice-document-name {font-size:12px;color:var(--ec-invoice-muted);margin-top:2px;overflow-wrap:anywhere;}
+.ec-invoice-form .ec-invoice-document-labels {min-width:0;}
+.ec-invoice-form .ec-invoice-layout > .form-page {background:transparent!important;border-radius:0;}
+.ec-invoice-form .ec-invoice-layout > .form-page > .form-tabs-list {
+    margin:0 0 14px;padding:0 12px;background:var(--ec-invoice-surface);
+    border:1px solid var(--ec-invoice-line);border-radius:var(--ec-invoice-radius);
+}
+.ec-invoice-form .ec-invoice-layout > .form-page > .form-tabs-list .form-tabs {
+    gap:8px;flex-wrap:wrap;min-height:44px;
+}
+.ec-invoice-form .ec-invoice-layout > .form-page > .form-tabs-list .form-tabs .nav-link {
+    padding:11px 10px;font-size:13px;font-weight:600;color:var(--ec-invoice-muted);
+}
+.ec-invoice-form .ec-invoice-layout > .form-page > .form-tabs-list .form-tabs .nav-link.active {
+    color:var(--ec-invoice-accent-ink);font-weight:700;
+    border-bottom-color:var(--ec-invoice-accent);
+}
+.ec-invoice-form .ec-invoice-layout > .form-page > .form-tab-content {background:transparent;border-radius:0;}
+/* Keep the native section hierarchy and DOM order. No reparenting or
+ * changing DocField metadata, including customized and dependent controls. */
+.ec-invoice-form .ec-invoice-layout > .form-page > .form-section,
+.ec-invoice-form .ec-invoice-layout > .form-page > .form-tab-content > .tab-pane > .form-section {
+    margin:0 0 14px;padding:0 15px 12px;
+    border:1px solid var(--ec-invoice-line);border-radius:var(--ec-invoice-radius);
+    background:var(--ec-invoice-surface);box-shadow:0 1px 2px rgba(30,42,66,.03);
+    min-width:0;
+}
+.ec-invoice-form .ec-invoice-layout > .form-page > .form-section > .section-head,
+.ec-invoice-form .ec-invoice-layout > .form-page > .form-tab-content > .tab-pane > .form-section > .section-head {
+    display:flex;align-items:center;gap:8px;
+    margin:0 -15px!important;padding:12px 15px;
+    width:calc(100% + 30px);max-width:none;
+    border-radius:var(--ec-invoice-radius) var(--ec-invoice-radius) 0 0;
+    border-bottom:1px solid var(--ec-invoice-line);
+    background:var(--ec-invoice-surface);color:var(--ec-invoice-ink);
+    font-size:14px;font-weight:700;
+}
+.ec-invoice-form .ec-invoice-layout > .form-page > .form-section > .section-head.collapsed,
+.ec-invoice-form .ec-invoice-layout > .form-page > .form-tab-content > .tab-pane > .form-section > .section-head.collapsed {
+    border-bottom:0;
+}
+.ec-invoice-form .ec-invoice-layout > .form-page > .form-section > .section-body,
+.ec-invoice-form .ec-invoice-layout > .form-page > .form-tab-content > .tab-pane > .form-section > .section-body {
+    max-width:100%;margin-inline:0!important;padding:12px 0 0;
+}
+.ec-invoice-form .ec-invoice-section-heading {
+    margin:0 -15px;border-bottom:1px solid var(--ec-invoice-line);
+    padding:12px 15px;font-size:14px;font-weight:700;
+}
+/* True field grid using existing controls. display:contents preserves DOM and
+ * permission/dependency ancestors; complex/custom sections retain native layout. */
+.ec-invoice-form .ec-invoice-field-grid > .section-body:not(.hide):not(.hide-control):not([hidden]) {
+    display:grid;
+    grid-template-columns:repeat(3,minmax(0,1fr));
+    align-items:start;gap:11px 16px;padding-top:14px;
+}
+.ec-invoice-form .ec-invoice-field-grid > .section-body > .form-column:not(.hide-control):not(.hide):not([hidden]),
+.ec-invoice-form .ec-invoice-field-grid > .section-body > .form-column:not(.hide-control):not(.hide):not([hidden]) > form {
+    display:contents;
+}
+.ec-invoice-form .ec-invoice-field-grid > .section-body > .form-column > form > .frappe-control {
+    min-width:0;max-width:100%;margin:0;
+}
+.ec-invoice-form .ec-invoice-field-grid > .section-body > .form-column > form > .frappe-control > .form-group {
+    margin-bottom:0;
+}
+.ec-invoice-form .ec-invoice-field-grid .frappe-control[data-fieldtype="Small Text"],
+.ec-invoice-form .ec-invoice-field-grid .frappe-control[data-fieldtype="Long Text"] {grid-column:span 1;}
+.ec-invoice-form .ec-invoice-primary-section .control-label:not(.text-danger),
+.ec-invoice-form .ec-invoice-currency-section .control-label:not(.text-danger),
+.ec-invoice-form .ec-invoice-items-head .control-label:not(.text-danger) {
+    font-size:12px;font-weight:600;color:var(--ec-invoice-muted);margin-bottom:5px;
+}
+.ec-invoice-form :is(.ec-invoice-primary-section,.ec-invoice-currency-section,.ec-invoice-items-head)
+    :is(input.form-control:not([type="checkbox"]):not([type="radio"]):not([type="file"]):not([type="range"]),select.form-control) {
+    min-height:36px;border-radius:7px;font-size:13px;
+}
+/* Keep the real item table, columns, search, row editor and grid footer.
+ * Native row dimensions and widths are not overridden. */
+.ec-invoice-form .ec-invoice-layout > .form-page > .form-section.ec-invoice-joined-head,
+.ec-invoice-form .ec-invoice-layout > .form-page > .form-tab-content > .tab-pane > .form-section.ec-invoice-joined-head {
+    margin-bottom:0;border-bottom:0;border-bottom-left-radius:0;border-bottom-right-radius:0;
+}
+.ec-invoice-form .ec-invoice-layout > .form-page > .form-section.ec-invoice-joined-grid,
+.ec-invoice-form .ec-invoice-layout > .form-page > .form-tab-content > .tab-pane > .form-section.ec-invoice-joined-grid {
+    border-top:0;border-top-left-radius:0;border-top-right-radius:0;
+}
+.ec-invoice-form .ec-invoice-items-grid .form-grid {
+    border:1px solid var(--ec-invoice-line);border-radius:8px;
+}
+.ec-invoice-form .ec-invoice-items-grid .grid-heading-row,
+.ec-invoice-form .ec-invoice-items-grid .grid-heading-row .grid-row {
+    background:var(--ec-soft);color:var(--ec-invoice-muted);font-weight:650;
+}
+.ec-invoice-form .ec-invoice-items-grid .grid-footer {
+    padding-block:8px 2px;border-top-color:var(--ec-invoice-line);
+}
+.ec-invoice-form .ec-invoice-items-grid .grid-footer .grid-add-row:not(.hide):not([hidden]):not(:disabled) {
+    background:var(--ec-invoice-wash);color:var(--ec-invoice-accent-ink);
+    border:1px solid color-mix(in srgb,var(--ec-invoice-accent) 22%,var(--ec-invoice-line));
+    border-radius:7px;
+}
+/* Live native-value review immediately after the actual items section.
+ * These are read-only views, not parallel controls or calculations. */
+.ec-invoice-form .ec-invoice-review-wrap {margin:0 0 14px;display:grid;gap:12px;}
+.ec-invoice-form .ec-invoice-review {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;align-items:stretch;}
+.ec-invoice-form .ec-invoice-review:has(> [hidden]) {grid-template-columns:minmax(0,1fr);}
+.ec-invoice-form .ec-invoice-review:not(:has(> :not([hidden]))) {display:none;}
+.ec-invoice-form .ec-invoice-review-card {
+    min-width:0;border:1px solid var(--ec-invoice-line);border-radius:var(--ec-invoice-radius);
+    background:var(--ec-invoice-surface);color:var(--ec-invoice-ink);box-shadow:0 1px 2px rgba(30,42,66,.03);
+}
+.ec-invoice-form .ec-invoice-card-title {display:flex;align-items:center;gap:8px;font-size:14px;font-weight:700;min-width:0;color:var(--ec-invoice-ink);}
+.ec-invoice-form .ec-invoice-card-title svg {width:18px;height:18px;flex:none;color:var(--ec-invoice-accent-ink);}
+.ec-invoice-form .ec-invoice-review-card > .ec-invoice-card-title {padding:12px 15px;border-bottom:1px solid var(--ec-invoice-line);}
+.ec-invoice-form .ec-invoice-notes-body,.ec-invoice-form .ec-invoice-summary-body {padding:13px 15px;display:grid;gap:10px;}
+.ec-invoice-form .ec-invoice-note-row {min-width:0;display:grid;gap:6px;}
+.ec-invoice-form .ec-invoice-note-top {display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:5px;font-size:12px;font-weight:600;color:var(--ec-invoice-muted);}
+.ec-invoice-form .ec-invoice-note-value {
+    border:1px solid var(--ec-invoice-line);border-radius:7px;background:var(--ec-input);
+    min-height:36px;padding:8px 10px;color:var(--ec-invoice-ink);font-size:13px;
+    white-space:pre-wrap;overflow-wrap:anywhere;max-height:120px;overflow:auto;
+}
+.ec-invoice-form .ec-invoice-action {
+    display:inline-flex;align-items:center;gap:5px;border:1px solid var(--ec-invoice-line);
+    border-radius:7px;background:var(--ec-invoice-surface);color:var(--ec-invoice-accent-ink);
+    padding:6px 9px;font-family:inherit;font-size:12px;font-weight:600;cursor:pointer;
+}
+.ec-invoice-form .ec-invoice-action svg {width:14px;height:14px;flex:none;}
+.ec-invoice-form .ec-invoice-action:hover {background:var(--ec-invoice-wash);}
+.ec-invoice-form .ec-invoice-action:focus-visible {outline:2px solid var(--ec-invoice-accent);outline-offset:2px;}
+.ec-invoice-form .ec-invoice-note-top .ec-invoice-action {border:0;padding:3px 5px;background:transparent;}
+.ec-invoice-form .ec-invoice-total-row {display:flex;justify-content:space-between;align-items:baseline;gap:10px;flex-wrap:wrap;font-size:13px;color:var(--ec-invoice-muted);}
+.ec-invoice-form .ec-invoice-total-row strong {color:var(--ec-invoice-ink);font-weight:650;}
+.ec-invoice-form .ec-invoice-number {font-variant-numeric:tabular-nums;overflow-wrap:anywhere;max-width:100%;}
+.ec-invoice-form .ec-invoice-grand {
+    display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;
+    margin-top:3px;padding:12px;border-radius:8px;background:var(--ec-invoice-wash);
+    color:var(--ec-invoice-accent-ink);font-size:14px;font-weight:700;
+}
+.ec-invoice-form .ec-invoice-grand strong {font-size:20px;line-height:1.3;font-weight:700;}
+.ec-invoice-form .ec-invoice-attachment-shortcut {
+    display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px;padding:13px 15px;
+    border:1px solid var(--ec-invoice-line);border-radius:var(--ec-invoice-radius);background:var(--ec-invoice-surface);
+}
+.ec-invoice-form .ec-invoice-attachment-info {color:var(--ec-invoice-muted);font-size:12px;margin-inline-end:auto;}
+.ec-invoice-form .ec-invoice-attachment-actions {display:flex;gap:7px;flex-wrap:wrap;}
+@media(max-width:1250px){
+    .ec-invoice-form .ec-invoice-field-grid > .section-body:not(.hide):not(.hide-control):not([hidden]) {grid-template-columns:repeat(2,minmax(0,1fr));}
+}
+@media(max-width:680px){
+    .ec-invoice-form .ec-invoice-review {grid-template-columns:minmax(0,1fr);}
+    .ec-invoice-form .ec-invoice-document-title {font-size:18px;}
+    .ec-invoice-form .ec-invoice-field-grid > .section-body:not(.hide):not(.hide-control):not([hidden]) {grid-template-columns:minmax(0,1fr);}
+    .ec-invoice-form .ec-invoice-layout > .form-page > .form-tabs-list .form-tabs .nav-link {font-size:12px;padding:9px 5px;}
+}

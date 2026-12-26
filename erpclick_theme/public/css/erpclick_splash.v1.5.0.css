@@ -1,0 +1,11 @@
+/* Loaded in Desk's document head before any splash-screen markup is painted.
+ * The template already receives the Click splash_image; this is a visual
+ * fallback for v16 builds that use an alternate logo element. */
+body > .centered.splash > img,
+body > .splash > img {
+    content: url("/assets/erpclick_theme/images/erp-click.png");
+    width: 72px !important;
+    height: 72px !important;
+    max-width: 72px !important;
+    object-fit: contain;
+}

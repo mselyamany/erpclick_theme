@@ -1,0 +1,151 @@
+/* Native Desk pages only. ERPNext retains its DOM, controls, permissions and
+ * layout widths. Use native theme tokens so dark mode and RTL remain native. */
+.ec-interior-page {
+    --ec-accent: #5640ec;
+    --ec-accent-ink: #4f35d8;
+    --ec-accent-wash: #f0edff;
+    --ec-surface: var(--card-bg, #fff);
+    --ec-canvas: #f5f6fa;
+    --ec-line: var(--border-color, #e4e7ed);
+    --ec-text: var(--text-color, #202b3d);
+    --ec-muted: var(--text-muted, #657187);
+    --ec-shadow: 0 3px 12px rgba(26,35,58,.045), 0 1px 2px rgba(26,35,58,.025);
+}
+[data-theme="dark"] .ec-interior-page {
+    --ec-accent: #a69aff;
+    --ec-accent-ink: #b7adff;
+    --ec-accent-wash: #30294c;
+    --ec-surface: var(--card-bg, #202634);
+    --ec-canvas: var(--bg-color, #171c28);
+    --ec-line: var(--border-color, #384153);
+    --ec-text: var(--text-color, #f1f3f8);
+    --ec-muted: var(--text-muted, #b2bbcb);
+    --ec-shadow: 0 3px 12px rgba(0,0,0,.10);
+}
+
+/* A real link next to native breadcrumb navigation. Do not replace its list
+ * or the title-area contents, page back button, indicators or actions. */
+.ec-interior-page .page-head {
+    border-bottom: 1px solid var(--ec-line);
+    box-shadow: 0 1px 4px rgba(29,39,63,.025);
+    background-color: var(--ec-surface);
+}
+.ec-interior-page .page-head .title-area { min-width: 0; }
+.ec-interior-page .ec-home-crumb {
+    display: inline-flex;
+    flex: 0 0 auto;
+    align-items: center;
+    gap: 10px;
+    margin-inline-end: 11px;
+    white-space: nowrap;
+}
+.ec-interior-page .ec-home-link {
+    display: inline-flex; align-items: center; gap: 7px;
+    padding: 5px 9px 5px 6px;
+    border-radius: 8px;
+    color: var(--ec-accent-ink);
+    font-size: 12px; font-weight: 650; line-height: 1.4;
+    text-decoration: none;
+    background: var(--ec-accent-wash);
+    transition: box-shadow .15s ease, background-color .15s ease;
+}
+.ec-interior-page .ec-home-link:hover {
+    color: var(--ec-accent-ink);
+    text-decoration: none;
+    box-shadow: inset 0 0 0 1px var(--ec-accent);
+}
+.ec-interior-page .ec-home-link:focus-visible {
+    outline: 2px solid var(--ec-accent);
+    outline-offset: 3px;
+}
+.ec-interior-page .ec-home-link img { width: 22px; height: 22px; border-radius: 6px; flex: none; }
+.ec-interior-page .ec-home-separator { color: var(--ec-muted); opacity: .85; font-size: 20px; line-height: 1; }
+.ec-interior-page .page-head .navbar-breadcrumbs { min-width: 0; }
+.ec-interior-page .page-head .navbar-breadcrumbs ol { align-items: center; }
+
+/* Workspace dashboards: preserve the authored grid and widgets, upgrade
+ * the surface hierarchy, real KPI cards and interaction states. */
+.ec-workspace-page { background: var(--ec-canvas); }
+.ec-workspace-page .page-body { background: var(--ec-canvas); }
+.ec-workspace-page .layout-main-section { background-color: transparent; }
+.ec-workspace-page .editor-js-container { color: var(--ec-text); }
+.ec-workspace-page .ce-header,
+.ec-workspace-page .widget-group-title,
+.ec-workspace-page .workspace-title {
+    color: var(--ec-text);
+    font-weight: 650;
+    letter-spacing: -.01em;
+}
+.ec-workspace-page .widget {
+    background-color: var(--ec-surface);
+    border: 1px solid var(--ec-line);
+    border-radius: 14px;
+    box-shadow: var(--ec-shadow);
+    transition: border-color .15s ease, box-shadow .15s ease;
+}
+.ec-workspace-page .widget:hover {
+    border-color: color-mix(in srgb, var(--ec-accent) 22%, var(--ec-line));
+    box-shadow: var(--ec-shadow), 0 2px 8px rgba(67,49,170,.04);
+}
+.ec-workspace-page .widget .widget-head .widget-title {
+    color: var(--ec-text); font-weight: 650;
+}
+.ec-workspace-page .widget .widget-subtitle { color: var(--ec-muted); }
+.ec-workspace-page .widget.number-widget-box {
+    border-inline-start: 3px solid var(--ec-accent);
+}
+.ec-workspace-page .number-widget-box .number {
+    font-weight: 700; letter-spacing: -.025em; font-variant-numeric: tabular-nums;
+}
+.ec-workspace-page .widget.shortcut-widget-box {
+    border-radius: 11px;
+}
+.ec-workspace-page .shortcut-widget-box:hover {
+    border-color: var(--ec-accent);
+    background-color: var(--ec-accent-wash);
+}
+.ec-workspace-page .widget a.link-item,
+.ec-workspace-page .widget .link-item {
+    border-radius: 7px;
+    transition: color .12s ease, background-color .12s ease;
+}
+.ec-workspace-page .widget a.link-item:hover,
+.ec-workspace-page .widget .link-item:hover {
+    background-color: var(--ec-accent-wash); color: var(--ec-accent-ink);
+}
+.ec-workspace-page .widget .link-item:focus-visible,
+.ec-workspace-page .widget.shortcut-widget-box:focus-visible {
+    outline: 2px solid var(--ec-accent);
+    outline-offset: 2px;
+}
+
+/* Internal lists/forms: surface polish only. Leave form controls, grid
+ * columns/row heights, list actions, primary buttons and tables untouched. */
+.ec-interior-page:not(.ec-workspace-page) .layout-main-section.frappe-card {
+    border-radius: 12px;
+    border: 1px solid var(--ec-line);
+    box-shadow: var(--ec-shadow);
+}
+.ec-interior-page:not(.ec-workspace-page) .form-section .section-head {
+    color: var(--ec-text); font-weight: 650;
+}
+@media (max-width: 768px) {
+    .ec-interior-page .ec-home-crumb { gap: 5px; margin-inline-end: 6px; }
+    .ec-interior-page .ec-home-link { padding: 4px; }
+    .ec-interior-page .ec-home-label { display: none; }
+    .ec-interior-page .ec-home-separator { font-size: 17px; }
+}
+@media (prefers-reduced-motion: reduce) {
+    .ec-interior-page .widget,
+    .ec-interior-page .ec-home-link { transition: none; }
+}
+
+/* Theme-enabled fallback for cached Desk documents. The standalone
+ * Desk-only stylesheet prevents a first-paint flash on fresh requests. */
+.ec-interior-page .onboarding-widget-box { display: none !important; }
+@supports selector(.ce-block:has(.onboarding-widget-box)) {
+    .ec-interior-page .ce-block:has(.onboarding-widget-box),
+    .ec-interior-page .ce-block:has(> .ce-block__content > [onboarding_name]) {
+        display: none !important;
+    }
+}

@@ -1,0 +1,15 @@
+/* Desk-only: hide Frappe's introductory setup card in every workspace.
+ * Do not dismiss steps, edit the Workspace, or touch employee onboarding.
+ * Frappe v16 places this exact widget in a dedicated EditorJS .ce-block.
+ * The first rule also works for a widget not wrapped in EditorJS. */
+.onboarding-widget-box {
+    display: none !important;
+}
+
+/* Collapse the enclosing tutorial-only block, not the whole widget grid. */
+@supports selector(.ce-block:has(.onboarding-widget-box)) {
+    .ce-block:has(.onboarding-widget-box),
+    .ce-block:has(> .ce-block__content > [onboarding_name]) {
+        display: none !important;
+    }
+}
